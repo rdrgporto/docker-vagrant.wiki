@@ -1,6 +1,6 @@
 * [Home](https://github.com/rdrgporto/docker-vagrant/wiki)
   * [First Steps](https://github.com/rdrgporto/docker-vagrant/wiki/First-steps)
   * [Images](https://github.com/rdrgporto/docker-vagrant/wiki/Images)
-  * [Containerizing-an-app](https://github.com/rdrgporto/docker-vagrant/wiki/Containerizing-an-app)
+  * [Containerizing an app](https://github.com/rdrgporto/docker-vagrant/wiki/Containerizing-an-app)
   * [Volumes](https://github.com/rdrgporto/docker-vagrant/wiki/Volumes)
   * [Networking](https://github.com/rdrgporto/docker-vagrant/wiki/Networking)
