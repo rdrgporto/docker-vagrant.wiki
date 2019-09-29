@@ -1,7 +1,7 @@
 The aim of this **page** is taking the first steps :footprints: to **Docker**. So, our **Docker** is running ? A good way to check it is by *docker version*:
 
 ```bash
-vagrant@vagrant:~$ docker version
+vagrant@ubuntu-xenial:~$ docker version
 Client: Docker Engine - Community
  Version:           19.03.2
  API version:       1.40
@@ -38,14 +38,14 @@ It seems that everything is fine. Go **Docker**!! :whale:
 We are going to run a **NGINX** container and export its port **80** in order to get access by **curl** or **Web browser**:
 
 ```bash
-vagrant@vagrant:~$ docker container run --name nginx -p 8080:80 -d nginx
+vagrant@ubuntu-xenial:~$ docker container run --name nginx -p 8080:80 -d nginx
 821168800b370b9bb9f15070fd1a1c36f720e228371690fca7273a1ddbd57d6b
 
-vagrant@vagrant:~$ docker container ls
+vagrant@ubuntu-xenial:~$ docker container ls
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                  NAMES
 821168800b37        nginx               "nginx -g 'daemon of…"   19 seconds ago      Up 18 seconds       0.0.0.0:8080->80/tcp   nginx
 
-vagrant@vagrant:~$ docker image ls
+vagrant@ubuntu-xenial:~$ docker image ls
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 nginx               latest              ab56bba91343        8 days ago          126MB
 ```
@@ -55,18 +55,18 @@ Now that we have exposed **NGINX** port (**80**) to **8080** ( `-p 8080:80`), on
 ```bash
 curl localhost:8080
 
-vagrant@vagrant:~$ docker container logs -f nginx 
+vagrant@ubuntu-xenial:~$ docker container logs -f nginx 
 172.17.0.1 - - [21/Sep/2019:10:24:29 +0000] "GET / HTTP/1.1" 200 612 "-" "curl/7.47.0" "-"
 ```
 
 Tidying up:
 
 ```bash
-vagrant@vagrant:~$ docker container stop nginx 
+vagrant@ubuntu-xenial:~$ docker container stop nginx 
 nginx
-vagrant@vagrant:~$ docker container rm nginx 
+vagrant@ubuntu-xenial:~$ docker container rm nginx 
 nginx
-vagrant@vagrant:~$ docker image rm nginx:latest
+vagrant@ubuntu-xenial:~$ docker image rm nginx:latest
 ```
 
 ---
@@ -76,7 +76,7 @@ Go with another example :construction_worker:!!!
 We are going to run a [Alpine](https://hub.docker.com/_/alpine) container in order to show the **container lifecycle**: 
 
 ```bash
-vagrant@vagrant:~$ docker container run --name alpine -ti alpine sh
+vagrant@ubuntu-xenial:~$ docker container run --name alpine -ti alpine sh
 / # ps -la
 PID   USER     TIME  COMMAND
     1 root      0:00 sh
@@ -88,24 +88,24 @@ Although it looks like there are two processes running, there are not. The first
 On the other hand, if we pressed **exit**, container would be **stopped**:
 
 ```bash
-vagrant@vagrant:~$ docker container attach alpine
+vagrant@ubuntu-xenial:~$ docker container attach alpine
 / # ps -la
 PID   USER     TIME  COMMAND
     1 root      0:00 sh
     8 root      0:00 ps -la
 / # exit
 
-vagrant@vagrant:~$ docker container ls
+vagrant@ubuntu-xenial:~$ docker container ls
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 
-vagrant@vagrant:~$ docker container ls -a
+vagrant@ubuntu-xenial:~$ docker container ls -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                     PORTS               NAMES
 f4b568a6684c        alpine              "sh"                5 minutes ago       Exited (0) 9 seconds ago                       alpine
 
-vagrant@vagrant:~$ docker container start alpine 
+vagrant@ubuntu-xenial:~$ docker container start alpine 
 alpine
 
-vagrant@vagrant:~$ docker container attach alpine
+vagrant@ubuntu-xenial:~$ docker container attach alpine
 / # ps -la
 PID   USER     TIME  COMMAND
     1 root      0:00 sh
@@ -121,17 +121,17 @@ And...is there any way to **restart automatically** a container when it had **st
 The next example will run a container with `restart --always` by using exit command:
 
 ```bash
-vagrant@vagrant:~$ docker container run --name alpine -d -ti --restart always alpine sh
+vagrant@ubuntu-xenial:~$ docker container run --name alpine -d -ti --restart always alpine sh
 015636bc6dd6ed029ccd61b93b1b1e5bdeb2a141cff957c3158fe6ff5bc3b449
 
-vagrant@vagrant:~$ docker container attach alpine 
+vagrant@ubuntu-xenial:~$ docker container attach alpine 
 / # ps -la
 PID   USER     TIME  COMMAND
     1 root      0:00 sh
     6 root      0:00 ps -la
 / # exit
 
-vagrant@vagrant:~$ docker container ls -a
+vagrant@ubuntu-xenial:~$ docker container ls -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 015636bc6dd6        alpine              "sh"                13 seconds ago      Up 2 seconds                            alpine
 ```
@@ -141,9 +141,9 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 Tidying up:
 
 ```bash
-vagrant@vagrant:~$ docker container stop alpine 
+vagrant@ubuntu-xenial:~$ docker container stop alpine 
 
-vagrant@vagrant:~$ docker container rm alpine
+vagrant@ubuntu-xenial:~$ docker container rm alpine
 
-vagrant@vagrant:~$ docker image rm alpine:latest
+vagrant@ubuntu-xenial:~$ docker image rm alpine:latest
 ```
