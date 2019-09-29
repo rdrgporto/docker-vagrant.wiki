@@ -6,14 +6,14 @@ There are three kinds of networks available on **Docker** :whale: :
 **Docker** uses by default a **bridge network**. It is a **internal** network created by **Docker** (usually in the range **172.17.0.0/16**). The following command shows the networks created on **Docker**:
 
 ```bash
-vagrant@vagrant:~$ docker network ls 
+vagrant@ubuntu-xenial:~$ docker network ls 
 NETWORK ID          NAME                DRIVER              SCOPE
 931251463e55        bridge              bridge              local
 b444b13137c0        host                host                local
 f944c5a9e3d1        none                null                local
 ```
 ```json
-vagrant@vagrant:~$ docker network inspect bridge 
+vagrant@ubuntu-xenial:~$ docker network inspect bridge 
 [
     {
         "Name": "bridge",
@@ -56,16 +56,16 @@ vagrant@vagrant:~$ docker network inspect bridge
 Now, we create **two Alpine containers**:
 
 ```bash
-vagrant@vagrant:~$ docker container run -d --name alpine-1 alpine sleep 10m
+vagrant@ubuntu-xenial:~$ docker container run -d --name alpine-1 alpine sleep 10m
 a0a6019875b1c4ddab85f322093ca75113e464e4dd553e0243da9facaec61949
 
-vagrant@vagrant:~$ docker container run -d --name alpine-2 alpine sleep 10m
+vagrant@ubuntu-xenial:~$ docker container run -d --name alpine-2 alpine sleep 10m
 3e2a8075a2b9ff0327b3a9a4fde1f30f5468d15291e0564ef0a6540d84dd70af
 
 ```
 
 ```json
-vagrant@vagrant:~$ docker network inspect bridge
+vagrant@ubuntu-xenial:~$ docker network inspect bridge
 [
     {
         "Name": "bridge",
@@ -124,7 +124,7 @@ We can see **two containers (alpine-2 & alpine-1)**  and their network configura
 
 
 ```bash
-vagrant@vagrant:~$ docker container exec -ti alpine-1 /bin/sh
+vagrant@ubuntu-xenial:~$ docker container exec -ti alpine-1 /bin/sh
 / # ping 172.17.0.3
 PING 172.17.0.3 (172.17.0.3): 56 data bytes
 64 bytes from 172.17.0.3: seq=0 ttl=64 time=0.185 ms
@@ -142,11 +142,11 @@ ping: bad address 'alpine-2'
 We are going to create a **user-defined bridge network**:
 
 ```bash
-vagrant@vagrant:~$ docker container stop alpine-1 alpine-2
+vagrant@ubuntu-xenial:~$ docker container stop alpine-1 alpine-2
 alpine-1
 alpine-2
 
-vagrant@vagrant:~$ docker container rm alpine-1 alpine-2
+vagrant@ubuntu-xenial:~$ docker container rm alpine-1 alpine-2
 alpine-1
 alpine-2
 ```
@@ -154,7 +154,7 @@ alpine-2
 ```bash
 docker network create --driver bridge alpine-net
 
-vagrant@vagrant:~$ docker network ls
+vagrant@ubuntu-xenial:~$ docker network ls
 NETWORK ID          NAME                DRIVER              SCOPE
 386de47e534d        alpine-net          bridge              local
 931251463e55        bridge              bridge              local
@@ -162,15 +162,15 @@ b444b13137c0        host                host                local
 f944c5a9e3d1        none                null                local
 
 
-vagrant@vagrant:~$ docker container run -d --name alpine-1 --network alpine-net alpine sleep 10m
+vagrant@ubuntu-xenial:~$ docker container run -d --name alpine-1 --network alpine-net alpine sleep 10m
 1cb3cf683ee8fea5cd3d1565d6f42a66b30e710d98fb5632aafe72aa61552832
 
-vagrant@vagrant:~$ docker container run -d --name alpine-2 --network alpine-net alpine sleep 10m
+vagrant@ubuntu-xenial:~$ docker container run -d --name alpine-2 --network alpine-net alpine sleep 10m
 aca6c2f1badd071b753fbf73a64adf8180f6355d77e2d0cf1641c88484229e37
 ```
 
 ```json
-vagrant@vagrant:~$ docker network inspect alpine-net
+vagrant@ubuntu-xenial:~$ docker network inspect alpine-net
 [
     {
         "Name": "alpine-net",
@@ -219,7 +219,7 @@ vagrant@vagrant:~$ docker network inspect alpine-net
 ```
 
 ```
-vagrant@vagrant:~$ docker container exec -ti alpine-1 /bin/sh
+vagrant@ubuntu-xenial:~$ docker container exec -ti alpine-1 /bin/sh
 / # ping alpine-2
 PING alpine-2 (172.18.0.3): 56 data bytes
 64 bytes from 172.18.0.3: seq=0 ttl=64 time=0.172 ms
@@ -239,20 +239,20 @@ It works!!! :tada: (**Docker** has a **internal DNS server** which add all conta
 On the other hand, we have **host network**. With this kind of network there is not isolation between the **Docker** and **host network**.
 
 ```bash
-vagrant@vagrant:~$ docker container stop alpine-1 alpine-2
+vagrant@ubuntu-xenial:~$ docker container stop alpine-1 alpine-2
 alpine-1
 alpine-2
 
-vagrant@vagrant:~$ docker container rm alpine-1 alpine-2
+vagrant@ubuntu-xenial:~$ docker container rm alpine-1 alpine-2
 alpine-1
 alpine-2
 
-vagrant@vagrant:~$ docker container run -d --name nginx --network=host nginx
+vagrant@ubuntu-xenial:~$ docker container run -d --name nginx --network=host nginx
 7cc8466d2ea9f503b6a75057061fb01b19bdb2520706214f74bf66213b6ca2fe
 ```
 
 ```html
-vagrant@vagrant:~$ curl localhost:80
+vagrant@ubuntu-xenial:~$ curl localhost:80
 <!DOCTYPE html>
 <html>
 <head>
@@ -292,11 +292,11 @@ Finally, the **none network**. Wit this kind of network, the containers are not 
 Tidying up:
 
 ```bash
-vagrant@vagrant:~$ docker container stop alpine-1 alpine-2 nginx
+vagrant@ubuntu-xenial:~$ docker container stop alpine-1 alpine-2 nginx
 alpine-1
 alpine-2
 
-vagrant@vagrant:~$ docker container rm alpine-1 alpine-2 nginx
+vagrant@ubuntu-xenial:~$ docker container rm alpine-1 alpine-2 nginx
 alpine-1
 alpine-2
 ```
