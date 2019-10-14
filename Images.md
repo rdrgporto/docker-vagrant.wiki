@@ -75,16 +75,7 @@ root@ubuntu-xenial:~# logout
 vagrant@ubuntu-xenial:~$ 
 ```
 
-Moreover, we can figure out **layer contents** by *docker image history* ( ```<mising>``` => from **Docker** pull **v1.10.0** not pull parent images anymore):
-
-```bash
-vagrant@ubuntu-xenial:~$ docker image history alpine:latest 
-IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
-961769676411        4 weeks ago         /bin/sh -c #(nop)  CMD ["/bin/sh"]              0B                  
-<missing>           4 weeks ago         /bin/sh -c #(nop) ADD file:fe64057fbb83dccb9…   5.58MB        
-```
-
-And finally, we can use *docker image inspect* in order to get hash of each layer:
+We can use *docker image inspect* in order to get hash of each layer:
 
 ```bash
 vagrant@ubuntu-xenial:~$ docker image inspect --format "{{.RootFS}}:" alpine:latest 
