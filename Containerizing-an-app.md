@@ -139,7 +139,9 @@ alpine              3.10                961769676411        5 weeks ago         
 
 A **dangling image** is an image **that is no anymore tagged**. In this case, we have used a [multi-stage build](https://docs.docker.com/develop/develop-images/multistage-build/) where we have started with **golang:1.12.10 image** (```FROM golang:1.12.10 as builder```) and in the process of building, we have changed to **alpine:3.10** (```FROM alpine:3.10```) in order to reduce image size.
 
-Having done that, the next step is push **app-go** image to [Docker Hub](https://hub.docker.com) (you need to create an account):
+Having done that, the next step is push **app-go** image to [Docker Hub](https://hub.docker.com). :warning: You need a **Docker Hub account** to be able to login, however, if you don't want to create a **Docker Hub account** with your private email, you can use a temporary email to do the practice.
+
+* [Temp Mail](https://temp-mail.org/es/)
 
 ```bash
 vagrant@ubuntu-xenial:~/docker-vagrant/dockerfiles/golang$ docker login
