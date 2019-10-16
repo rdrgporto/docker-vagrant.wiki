@@ -2,9 +2,11 @@
 
 The aim of this **wiki** is show the most common tasks used on **Docker** :whale:.
 
-All you need, is running **Vagrant with Docker**  and **Internet connection**. Another way to get **Docker**, is **Play With Docker** (you need a **Docker Hub account** to be able to login).
+All you need, is running **Vagrant with Docker**  and **Internet connection**. Another way to get **Docker**, is **Play With Docker**.
 
 * [Play With Docker](https://labs.play-with-docker.com/)
+
+:warning: You need a **Docker Hub account** to be able to login, however, if you don't want to create a **Docker Hub account** with your private email, you can use a temporary email to do the practice.
 
 If everything was fine, login via **SSH**:
 
