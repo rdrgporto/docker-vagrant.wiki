@@ -115,7 +115,7 @@ PID   USER     TIME  COMMAND
 And...is there any way to **restart automatically** a container when it had **status=exited (0)** ? The answer is yes, containers have **three restart policies**:
 
 * **always**: it will always restart a stopped container unless we have used *docker container stop*. However, if we restart **Docker daemon** (*service docker restart*), container will start.
-* **unless-stopped**: containers will no be restarted when they were stopped and **Docker Daemon** was restarted.
+* **unless-stopped**: containers will not be restarted when they were stopped and **Docker Daemon** was restarted.
 * **on-failed**: it will restart a container if it exits with a non-zero exit code and it will restart container when **Docker daemon** (*service docker restart*) restarts.
 
 The next example will run a container with `restart --always` by using exit command:
