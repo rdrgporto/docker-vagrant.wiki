@@ -8,6 +8,8 @@ All you need, is running **Vagrant with Docker**  and **Internet connection**. A
 
 :warning: You need a **Docker Hub account** to be able to login, however, if you don't want to create a **Docker Hub account** with your private email, you can use a temporary email to do the practice.
 
+* [https://temp-mail.org/es/](Temp Mail)
+
 If everything was fine, login via **SSH**:
 
 ```bash
