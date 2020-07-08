@@ -65,7 +65,7 @@ logout
 On the other hand, **a volume can be shared**, for instance, we are going to run another container in order to access to same volume:
 
 ```bash
-vagrant@ubuntu-xenial:~$ docker container run -d --name test-volume-alpine2 --mount source=my-first-volume,target=/data alpine 
+vagrant@ubuntu-xenial:~$ docker container run -d -it --name test-volume-alpine2 --mount source=my-first-volume,target=/data alpine 
 5d31ea3a636e2858c39cd40fa52cb27b859c60c425ac6b6abfa968f1a90a9962
 
 vagrant@ubuntu-xenial:~$ docker container exec -ti test-volume-alpine /bin/sh
